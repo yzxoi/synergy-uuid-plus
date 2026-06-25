@@ -1,0 +1,70 @@
+{
+  "name": "synergy-uuid-plus",
+  "version": "0.1.0",
+  "description": "ID, hash, encoding, and password generation utilities",
+  "keywords": ["uuid", "hash", "base64", "password", "generator", "crypto", "utilities"],
+  "repository": "https://github.com/EricSanchezok/synergy-uuid-plus",
+  "author": "EricSanchezok",
+  "permissions": {
+    "tools": {
+      "invoke": true,
+      "shell": false,
+      "filesystem": "none",
+      "network": false,
+      "mcp": "none"
+    }
+  },
+  "contributes": {
+    "tools": [
+      {
+        "name": "generate_uuid",
+        "title": "Generate UUID",
+        "description": "Generate v4 (random) or v7 (time-sortable) UUIDs",
+        "capabilities": {
+          "filesystem": "none",
+          "network": false,
+          "shell": false
+        }
+      },
+      {
+        "name": "hash_text",
+        "title": "Hash Text",
+        "description": "Compute SHA-256, SHA-1, or MD5 hash of input text",
+        "capabilities": {
+          "filesystem": "none",
+          "network": false,
+          "shell": false
+        }
+      },
+      {
+        "name": "encode_base64",
+        "title": "Base64 Encode/Decode",
+        "description": "Encode or decode Base64 strings",
+        "capabilities": {
+          "filesystem": "none",
+          "network": false,
+          "shell": false
+        }
+      },
+      {
+        "name": "generate_password",
+        "title": "Generate Password",
+        "description": "Generate cryptographically secure random passwords",
+        "capabilities": {
+          "filesystem": "none",
+          "network": false,
+          "shell": false
+        }
+      }
+    ],
+    "ui": {
+      "entry": "./dist/ui/index.js",
+      "toolRenderers": [
+        { "tool": "generate_uuid" },
+        { "tool": "hash_text" },
+        { "tool": "encode_base64" },
+        { "tool": "generate_password" }
+      ]
+    }
+  }
+}
